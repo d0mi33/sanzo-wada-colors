@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanzo Wada — A Dictionary of Color Combinations</title>
+<meta name="claude:search" content="Sanzo Wada's A Dictionary of Color Combinations, Volumes 1 and 2. Browse all 348 curated color palettes from the 1933 Japanese color reference book, with 159 named colors across 6 swatch families. Interactive book-style layout with color swatches, names, and hex values.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f3ee;
+  --fg: #2a2520;
+  --fg-muted: #8a8378;
+  --fg-light: #b5ada3;
+  --accent: #c55347;
+  --border: #e2ddd5;
+  --card-bg: #fffdf9;
+  --hover-bg: #f0ece5;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1816;
+    --fg: #e8e2d8;
+    --fg-muted: #8a8378;
+    --fg-light: #5a544c;
+    --accent: #e2625e;
+    --border: #332e28;
+    --card-bg: #221f1c;
+    --hover-bg: #2a2622;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1816;
+  --fg: #e8e2d8;
+  --fg-muted: #8a8378;
+  --fg-light: #5a544c;
+  --accent: #e2625e;
+  --border: #332e28;
+  --card-bg: #221f1c;
+  --hover-bg: #2a2622;
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  padding: 48px 24px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+header .subtitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: var(--fg-muted);
+  letter-spacing: 0.03em;
+}
+
+header .meta {
+  font-size: 11px;
+  color: var(--fg-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+
+nav button {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: none;
+  border: none;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+nav button:hover { color: var(--fg); }
+
+nav button.active {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+
+.container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+}
+
+.volume-header {
+  text-align: center;
+  padding: 40px 0 24px;
+}
+
+.volume-header h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.volume-header .range {
+  font-size: 11px;
+  color: var(--fg-light);
+  margin-top: 6px;
+  letter-spacing: 0.06em;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0 20px;
+}
+
+.filter-bar button {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--fg-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-bar button:hover {
+  border-color: var(--fg-muted);
+  color: var(--fg);
+}
+
+.filter-bar button.active {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.combos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.combo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.combo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.combo-swatches {
+  display: flex;
+  height: 100px;
+}
+
+.combo-swatches .swatch {
+  flex: 1;
+  min-width: 0;
+}
+
+.combo-label {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.combo-label .num {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.combo-label .count {
+  font-size: 10px;
+  color: var(--fg-light);
+  letter-spacing: 0.05em;
+}
+
+/* Detail modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 10px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--fg-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.modal-close:hover { background: var(--hover-bg); }
+
+.modal-swatches {
+  display: flex;
+  height: 180px;
+}
+
+.modal-swatches .swatch {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-info {
+  padding: 24px;
+}
+
+.modal-num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.modal-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-color {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-color .dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.modal-color .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-color .name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.modal-color .hex {
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.modal-color .hex:hover { color: var(--accent); }
+
+.copied-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.copied-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Colors page */
+.colors-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.swatch-group {
+  margin-bottom: 36px;
+}
+
+.swatch-group-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--fg-muted);
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.color-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.color-item:hover { background: var(--hover-bg); }
+
+.color-item .dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.color-item .name {
+  font-size: 13px;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.color-item .hex {
+  font-size: 11px;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+@media (max-width: 500px) {
+  .combos-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .combo-swatches { height: 72px; }
+  .modal-swatches { height: 140px; }
+  nav button { padding: 12px 14px; font-size: 11px; }
+  header { padding: 32px 16px 24px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>A Dictionary of<br>Color Combinations</h1>
+  <div class="subtitle">Sanzo Wada</div>
+  <div class="meta">348 Combinations &middot; 159 Colors &middot; Tokyo, 1933</div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-page="vol1">Volume I</button>
+  <button data-page="vol2">Volume II</button>
+  <button data-page="colors">159 Colors</button>
+</nav>
+
+<div class="container">
+  <div id="vol1" class="page active">
+    <div class="volume-header">
+      <h2>Volume I</h2>
+      <div class="range">Combinations 1 &ndash; 176</div>
+    </div>
+    <div class="filter-bar" id="filter1">
+      <button class="active" data-size="all">All</button>
+      <button data-size="2">2 Colors</button>
+      <button data-size="3">3 Colors</button>
+      <button data-size="4">4 Colors</button>
+    </div>
+    <div class="combos-grid" id="grid1"></div>
+  </div>
+
+  <div id="vol2" class="page">
+    <div class="volume-header">
+      <h2>Volume II</h2>
+      <div class="range">Combinations 177 &ndash; 348</div>
+    </div>
+    <div class="filter-bar" id="filter2">
+      <button class="active" data-size="all">All</button>
+      <button data-size="2">2 Colors</button>
+      <button data-size="3">3 Colors</button>
+      <button data-size="4">4 Colors</button>
+    </div>
+    <div class="combos-grid" id="grid2"></div>
+  </div>
+
+  <div id="colors" class="page">
+    <div class="volume-header">
+      <h2>The 159 Colors</h2>
+      <div class="range">Organized by swatch family</div>
+    </div>
+    <div class="colors-section" id="colorsSection"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-swatches" id="modalSwatches"></div>
+    <div class="modal-info">
+      <div class="modal-num" id="modalNum"></div>
+      <div class="modal-colors" id="modalColors"></div>
+    </div>
+  </div>
+</div>
+
+<div class="copied-toast" id="toast">Copied</div>
+
+<script>
+const COMBOS = [[["English Red","#d96629"],["Cerulian Blue","#0093a5"]],[["Yellow Orange","#f99d1b"],["Dark Tyrian Blue","#12354e"]],[["Raw Sienna","#bb7125"],["Pale Lemon Yellow","#ffefae"]],[["Isabella Color","#c5a56e"],["Red Violet","#59256a"]],[["Cossack Green","#437742"],["Vandar Poel's Blue","#064f6e"]],[["Grenadine Pink","#f48067"],["Deep Indigo","#051230"]],[["Orange","#f37420"],["Glaucous Green","#b4cdc2"]],[["Cinnamon Rufous","#c27544"],["Grayish Lavender - A","#b5b1d8"]],[["Violet Red","#642d5e"],["Dull Blue Violet","#80719e"]],[["Cinnamon Rufous","#c27544"],["Dark Citrine","#8b835b"]],[["Ivory Buff","#ebd3a2"],["Mineral Gray","#a2b0ad"]],[["Isabella Color","#c5a56e"],["Green Blue","#099197"]],[["Raw Sienna","#bb7125"],["Veronia Purple","#8c4c62"]],[["Spinel Red","#f27291"],["Naples Yellow","#fbe6a0"]],[["Benzol Green","#00978d"],["Grayish Lavender - A","#b5b1d8"]],[["Vandyke Red","#82241f"],["Pale King's Blue","#a7d4e4"]],[["Eugenia Red | B","#da525d"],["Sea Green","#00b49b"]],[["Fawn","#d1b0a7"],["Dusky Madder Violet","#4e1d4c"]],[["Mars Brown Tobacco","#653514"],["Night Green","#87c540"]],[["Calamine BLue","#78cdd0"],["Laelia Pink","#ca92a8"]],[["Grenadine Pink","#f48067"],["Sea Green","#00b49b"]],[["Yellow","#fff200"],["Deep Lyons Blue","#1c4286"]],[["Cinnamon Buff","#fdc57e"],["Light Mauve","#9a72aa"]],[["Sepia","#644b1e"],["Veronia Purple","#8c4c62"]],[["Etruscan Red","#c55347"],["Nile Blue","#bce4e5"]],[["Golden Yellow","#f3a257"],["Pale Raw Umber","#71502f"]],[["Corinthian Pink","#f8b6ba"],["Slate Color","#34454c"]],[["Madder Brown","#762c19"],["Deep Indigo","#051230"]],[["Krongbergs Green","#84875e"],["Salvia Blue","#97acc8"]],[["Pompeian Red","#ab2439"],["Mineral Gray","#a2b0ad"]],[["Red Orange","#dd4027"],["Pale Lemon Yellow","#ffefae"]],[["Ochraceous Salmon","#d8a37b"],["Night Green","#87c540"]],[["Raw Sienna","#bb7125"],["Slate Color","#34454c"]],[["Eosine Pink","#f37f94"],["Neutral Gray","#b6bfc1"]],[["Light Brown Drab","#b59392"],["Carmine Red","#a62c37"]],[["Sulphine Yellow","#c19f2c"],["Turquoise Green","#b5decc"]],[["Brick Red","#a84222"],["Red Violet","#59256a"]],[["Diamine Green","#1a7444"],["Deep Lyons Blue","#1c4286"]],[["Carmine","#cc1236"],["Helvetia Blue","#005b8d"]],[["Vinaceous Tawny","#c56127"],["Citron Yellow","#b2b73e"]],[["Dark Citrine","#8b835b"],["Calamine BLue","#78cdd0"]],[["Yellow Ocher","#e2b540"],["Violet","#4f4086"]],[["Corinthian Pink","#f8b6ba"],["Aconite Violet","#a36aa5"]],[["Light Porcelain Green","#00908a"],["Olympic Blue","#5a82b3"]],[["Seashell Pink","#fdd4bd"],["Lemon Yellow","#f8ed43"]],[["Orange","#f37420"],["Black","#111314"]],[["Etruscan Red","#c55347"],["Grayish Lavender - B","#c0a9b3"]],[["Rosolanc Purple","#b73f74"],["Helvetia Blue","#005b8d"]],[["Pale King's Blue","#a7d4e4"],["Blue","#006eb8"]],[["Ivory Buff","#ebd3a2"],["Dusky Madder Violet","#4e1d4c"]],[["Carmine Red","#a62c37"],["Blue","#006eb8"]],[["Sulpher Yellow","#f5ecc2"],["Black","#111314"]],[["Yellow Orange","#f99d1b"],["Dusky Madder Violet","#4e1d4c"]],[["Benzol Green","#00978d"],["Light Glaucous Blue","#a5c8d1"]],[["Old Rose","#d46d7a"],["White","#ffffff"]],[["Grayish Lavender - B","#c0a9b3"],["Violet","#4f4086"]],[["Taupe Brown","#7a4456"],["Slate Color","#34454c"]],[["Hay's Russet","#793327"],["Sea Green","#00b49b"]],[["Eosine Pink","#f37f94"],["Citrine","#b09f36"]],[["Pale Lemon Yellow","#ffefae"],["Dark Tyrian Blue","#12354e"]],[["Light Green Yellow","#c7d14f"],["Cotinga Purple","#501345"]],[["Yellow","#fff200"],["Black","#111314"]],[["Vistoris Lake","#6d4145"],["Cerulian Blue","#0093a5"]],[["Aconite Violet","#a36aa5"],["Dark Soft Violet","#66629c"]],[["Sulphine Yellow","#c19f2c"],["Calamine BLue","#78cdd0"]],[["Olive Ocher","#d6b43e"],["Olive Green","#6b7140"]],[["Olympic Blue","#5a82b3"],["Dark Tyrian Blue","#12354e"]],[["Light Brown Drab","#b59392"],["Yellow","#fff200"]],[["Warm Gray","#a1a39a"],["Black","#111314"]],[["Raw Sienna","#bb7125"],["Lincoln Green","#555832"]],[["Pompeian Red","#ab2439"],["Ochraceous Salmon","#d8a37b"]],[["Sulpher Yellow","#f5ecc2"],["Pale King's Blue","#a7d4e4"]],[["Pale Raw Umber","#71502f"],["Rainette Green","#8fa071"]],[["Turquoise Green","#b5decc"],["Green Blue","#099197"]],[["Pale King's Blue","#a7d4e4"],["Violet Blue","#40456a"]],[["Pale Lemon Yellow","#ffefae"],["Warm Gray","#a1a39a"]],[["Eugenia Red | B","#da525d"],["Vandar Poel's Blue","#064f6e"]],[["Pinkish Cinnamon","#eeb480"],["Venice Green","#62c6bf"]],[["Madder Brown","#762c19"],["Green Blue","#099197"]],[["Sulpher Yellow","#f5ecc2"],["Light Mauve","#9a72aa"]],[["Golden Yellow","#f3a257"],["Warm Gray","#a1a39a"]],[["Hay's Russet","#793327"],["Dusky Madder Violet","#4e1d4c"]],[["Olive Buff","#c1c494"],["Violet Blue","#40456a"]],[["Seashell Pink","#fdd4bd"],["Deep Slate Green","#112f2c"]],[["Vinaceous Tawny","#c56127"],["Antwarp Blue","#007190"]],[["Raw Sienna","#bb7125"],["Sea Green","#00b49b"]],[["Corinthian Pink","#f8b6ba"],["Citron Yellow","#b2b73e"]],[["Seashell Pink","#fdd4bd"],["Blue","#006eb8"]],[["Yellow Orange","#f99d1b"],["Violet Blue","#40456a"]],[["Eosine Pink","#f37f94"],["Aconite Violet","#a36aa5"]],[["Vistoris Lake","#6d4145"],["Orange Rufous","#c16b27"]],[["Coral Red","#f58e84"],["Benzol Green","#00978d"]],[["Citrine","#b09f36"],["Light Glaucous Blue","#a5c8d1"]],[["Ivory Buff","#ebd3a2"],["Dusky Green","#004f46"]],[["Hay's Russet","#793327"],["Dull Violet Black","#1e0e3f"]],[["Yellow Ocher","#e2b540"],["Olive","#837e31"]],[["Corinthian Pink","#f8b6ba"],["Etruscan Red","#c55347"]],[["Madder Brown","#762c19"],["Violet Blue","#40456a"]],[["Pale Lemon Yellow","#ffefae"],["Cerulian Blue","#0093a5"]],[["Buffy Citrine","#96874d"],["Dull Blue Violet","#80719e"]],[["Cameo Pink","#e0b3b6"],["Deep Lyons Blue","#1c4286"]],[["Ivory Buff","#ebd3a2"],["Orange Rufous","#c16b27"]],[["Cinnamon Rufous","#c27544"],["Dusky Madder Violet","#4e1d4c"]],[["Carmine Red","#a62c37"],["Sulpher Yellow","#f5ecc2"]],[["Cameo Pink","#e0b3b6"],["Chromium Green","#719470"]],[["Antwarp Blue","#007190"],["Dull Violet Black","#1e0e3f"]],[["Apricot Yellow","#ffdd00"],["Light Grayish Olive","#848061"]],[["Eosine Pink","#f37f94"],["Brick Red","#a84222"]],[["Pale Lemon Yellow","#ffefae"],["Blackish Olive","#42533e"]],[["Brown","#7c4226"],["Vandyke Brown","#4b3317"]],[["Pale Lemon Yellow","#ffefae"],["Yellow Green","#afd472"]],[["Grenadine Pink","#f48067"],["Black","#111314"]],[["Seashell Pink","#fdd4bd"],["Vandyke Brown","#4b3317"]],[["Orange Yellow","#fcb315"],["Antwarp Blue","#007190"]],[["Naples Yellow","#fbe6a0"],["Peach Red","#f15a30"]],[["Cameo Pink","#e0b3b6"],["Blue Violet","#6450a1"]],[["Carmine","#cc1236"],["Black","#111314"]],[["Yellow Ocher","#e2b540"],["Vandyke Brown","#4b3317"]],[["Light Glaucous Blue","#a5c8d1"],["Dark Tyrian Blue","#12354e"]],[["Cameo Pink","#e0b3b6"],["Pompeian Red","#ab2439"]],[["Brown","#7c4226"],["Ochraceous Salmon","#d8a37b"],["Lincoln Green","#555832"]],[["Carmine","#cc1236"],["Cream Yellow","#fdbf68"],["Benzol Green","#00978d"]],[["Coral Red","#f58e84"],["Lemon Yellow","#f8ed43"],["Taupe Brown","#7a4456"]],[["Pale Burnt Lake","#802626"],["Yellow Ocher","#e2b540"],["Olive Yellow","#a6a159"]],[["Fawn","#d1b0a7"],["Cerulian Blue","#0093a5"],["Violet Blue","#40456a"]],[["Ivory Buff","#ebd3a2"],["Yellow Ocher","#e2b540"],["Deep Lyons Blue","#1c4286"]],[["Cinnamon Buff","#fdc57e"],["Pistachio Green","#648f7b"],["Dark Soft Violet","#66629c"]],[["Corinthian Pink","#f8b6ba"],["Venice Green","#62c6bf"],["Light Mauve","#9a72aa"]],[["Apricot Yellow","#ffdd00"],["Khaki","#bc892b"],["Salvia Blue","#97acc8"]],[["Raw Sienna","#bb7125"],["Carmine Red","#a62c37"],["Violet","#4f4086"]],[["Raw Sienna","#bb7125"],["English Red","#d96629"],["Peacock Blue","#00939b"]],[["Sulpher Yellow","#f5ecc2"],["Golden Yellow","#f3a257"],["Citrine","#b09f36"]],[["Vandyke Red","#82241f"],["Citrine","#b09f36"],["Sea Green","#00b49b"]],[["Eosine Pink","#f37f94"],["Light Mauve","#9a72aa"],["Red Violet","#59256a"]],[["Sulpher Yellow","#f5ecc2"],["Cossack Green","#437742"],["Salvia Blue","#97acc8"]],[["Scarlet","#cb2f43"],["Dull Viridian Green","#009465"],["Red Violet","#59256a"]],[["Etruscan Red","#c55347"],["Cinnamon Buff","#fdc57e"],["Pistachio Green","#648f7b"]],[["Golden Yellow","#f3a257"],["Lemon Yellow","#f8ed43"],["Venice Green","#62c6bf"]],[["Salvia Blue","#97acc8"],["Deep Indigo","#051230"],["Neutral Gray","#b6bfc1"]],[["Golden Yellow","#f3a257"],["Antwarp Blue","#007190"],["Slate Color","#34454c"]],[["Orange","#f37420"],["Yellow Green","#afd472"],["Dark Tyrian Blue","#12354e"]],[["Hydrangea Red","#a94151"],["Sulphine Yellow","#c19f2c"],["Salvia Blue","#97acc8"]],[["Blue","#006eb8"],["Lilac","#b984af"],["Warm Gray","#a1a39a"]],[["Rosolanc Purple","#b73f74"],["Orange","#f37420"],["Black","#111314"]],[["Brown","#7c4226"],["Citron Yellow","#b2b73e"],["Dull Violet Black","#1e0e3f"]],[["Khaki","#bc892b"],["Deep Grayish Olive","#635a3a"],["Diamine Green","#1a7444"]],[["Spinel Red","#f27291"],["Vandyke Red","#82241f"],["Turquoise Green","#b5decc"]],[["Olive Ocher","#d6b43e"],["Orange Yellow","#fcb315"],["Cerulian Blue","#0093a5"]],[["Olive Ocher","#d6b43e"],["Orange","#f37420"],["Deep Slate Green","#112f2c"]],[["Seashell Pink","#fdd4bd"],["Citron Yellow","#b2b73e"],["Glaucous Green","#b4cdc2"]],[["Sulpher Yellow","#f5ecc2"],["Yellow Orange","#f99d1b"],["Vandar Poel's Blue","#064f6e"]],[["Etruscan Red","#c55347"],["Hay's Russet","#793327"],["Light Glaucous Blue","#a5c8d1"]],[["Eosine Pink","#f37f94"],["Orange Yellow","#fcb315"],["Citron Yellow","#b2b73e"]],[["Carmine","#cc1236"],["Yellow","#fff200"],["Blue","#006eb8"]],[["Jasper Red","#eb5324"],["Benzol Green","#00978d"],["Deep Indigo","#051230"]],[["Olive Ocher","#d6b43e"],["Cobalt Green","#96d1aa"],["Violet","#4f4086"]],[["Pansy Purple","#7d133a"],["Olive Ocher","#d6b43e"],["Olympic Blue","#5a82b3"]],[["Lemon Yellow","#f8ed43"],["Cinnamon Rufous","#c27544"],["Night Green","#87c540"]],[["Khaki","#bc892b"],["Calamine BLue","#78cdd0"],["Grayish Lavender - A","#b5b1d8"]],[["Sulphine Yellow","#c19f2c"],["Pale Raw Umber","#71502f"],["Dark Medici Blue","#547076"]],[["Brown","#7c4226"],["Pinkish Cinnamon","#eeb480"],["Helvetia Blue","#005b8d"]],[["Old Rose","#d46d7a"],["Rainette Green","#8fa071"],["Lilac","#b984af"]],[["Apricot Yellow","#ffdd00"],["Turquoise Green","#b5decc"],["Antwarp Blue","#007190"]],[["Red Orange","#dd4027"],["Orange Yellow","#fcb315"],["Violet","#4f4086"]],[["Cameo Pink","#e0b3b6"],["Spinel Red","#f27291"],["Vistoris Lake","#6d4145"]],[["Grenadine Pink","#f48067"],["Naples Yellow","#fbe6a0"],["Deep Slate Green","#112f2c"]],[["Ecru","#c2ae93"],["Pale King's Blue","#a7d4e4"],["Vandar Poel's Blue","#064f6e"]],[["Lemon Yellow","#f8ed43"],["Vandar Poel's Blue","#064f6e"],["Veronia Purple","#8c4c62"]],[["Corinthian Pink","#f8b6ba"],["Pale Lemon Yellow","#ffefae"],["Warm Gray","#a1a39a"]],[["Rosolanc Purple","#b73f74"],["Orange Yellow","#fcb315"],["Red Violet","#59256a"]],[["Pale Burnt Lake","#802626"],["Yellow Orange","#f99d1b"],["Glaucous Green","#b4cdc2"]],[["Cinnamon Rufous","#c27544"],["Antwarp Blue","#007190"],["Red Violet","#59256a"]],[["Lemon Yellow","#f8ed43"],["Madder Brown","#762c19"],["Turquoise Green","#b5decc"]],[["Corinthian Pink","#f8b6ba"],["Grayish Lavender - B","#c0a9b3"],["Taupe Brown","#7a4456"]],[["Pinkish Cinnamon","#eeb480"],["Olive Buff","#c1c494"],["Blue Violet","#6450a1"]],[["Hermosa Pink","#f9c1ce"],["Seashell Pink","#fdd4bd"],["Calamine BLue","#78cdd0"]],[["Pale Burnt Lake","#802626"],["Buffy Citrine","#96874d"],["Grayish Lavender - A","#b5b1d8"]],[["Ivory Buff","#ebd3a2"],["Light Glaucous Blue","#a5c8d1"],["Green Blue","#099197"]],[["Red Orange","#dd4027"],["Golden Yellow","#f3a257"],["Deep Lyons Blue","#1c4286"]],[["Cinnamon Buff","#fdc57e"],["Light Mauve","#9a72aa"],["Neutral Gray","#b6bfc1"]],[["Carmine Red","#a62c37"],["Violet","#4f4086"],["Cotinga Purple","#501345"]],[["Raw Sienna","#bb7125"],["Vandyke Brown","#4b3317"],["Deep Indigo","#051230"]],[["Deep Violet / Plumbeous","#70727c"],["Veronia Purple","#8c4c62"],["Red Violet","#59256a"]],[["Spinel Red","#f27291"],["Ivory Buff","#ebd3a2"],["Light Grayish Olive","#848061"]],[["Light Brown Drab","#b59392"],["Etruscan Red","#c55347"],["Pale Lemon Yellow","#ffefae"]],[["Hay's Russet","#793327"],["Ochraceous Salmon","#d8a37b"],["Blue","#006eb8"]],[["Helvetia Blue","#005b8d"],["Grayish Lavender - B","#c0a9b3"],["Aconite Violet","#a36aa5"]],[["Rainette Green","#8fa071"],["Salvia Blue","#97acc8"],["Cobalt Green","#96d1aa"]],[["Lemon Yellow","#f8ed43"],["Deep Slate Olive","#253122"],["Venice Green","#62c6bf"]],[["Ivory Buff","#ebd3a2"],["English Red","#d96629"],["Black","#111314"]],[["Light Brown Drab","#b59392"],["Yellow Ocher","#e2b540"],["Blue","#006eb8"]],[["Cream Yellow","#fdbf68"],["Vandyke Brown","#4b3317"],["Deep Violet / Plumbeous","#70727c"]],[["Grenadine Pink","#f48067"],["Naples Yellow","#fbe6a0"],["Light Porcelain Green","#00908a"]],[["Jasper Red","#eb5324"],["Seashell Pink","#fdd4bd"],["Olympic Blue","#5a82b3"]],[["Spinel Red","#f27291"],["Pale Lemon Yellow","#ffefae"],["Neutral Gray","#b6bfc1"]],[["Citron Yellow","#b2b73e"],["Pale King's Blue","#a7d4e4"],["Blue Violet","#6450a1"]],[["Eosine Pink","#f37f94"],["Dark Soft Violet","#66629c"],["Neutral Gray","#b6bfc1"]],[["Burnt Sienna","#ae5224"],["Apricot Yellow","#ffdd00"],["Green","#489b6e"]],[["Ochre Red","#ab544d"],["Light Brownish Olive","#806e4b"],["Deep Lyons Blue","#1c4286"]],[["Carmine Red","#a62c37"],["Olive Buff","#c1c494"],["Chromium Green","#719470"]],[["Grenadine Pink","#f48067"],["Olive","#837e31"],["Cobalt Green","#96d1aa"]],[["Turquoise Green","#b5decc"],["Cobalt Green","#96d1aa"],["Slate Color","#34454c"]],[["Pale Lemon Yellow","#ffefae"],["Vinaceous Cinnamon","#eea78c"],["Lincoln Green","#555832"]],[["Rosolanc Purple","#b73f74"],["Cinnamon Rufous","#c27544"],["Light Glaucous Blue","#a5c8d1"]],[["Pale Burnt Lake","#802626"],["Vinaceous Cinnamon","#eea78c"],["Violet","#4f4086"]],[["Corinthian Pink","#f8b6ba"],["Golden Yellow","#f3a257"],["Cinnamon Rufous","#c27544"]],[["Sudan Brown","#a36752"],["Glaucous Green","#b4cdc2"],["Black","#111314"]],[["Sulpher Yellow","#f5ecc2"],["Green Blue","#099197"],["Antwarp Blue","#007190"]],[["Ivory Buff","#ebd3a2"],["Yellow Orange","#f99d1b"],["Salvia Blue","#97acc8"]],[["Cinnamon Buff","#fdc57e"],["Lemon Yellow","#f8ed43"],["Lincoln Green","#555832"]],[["Apricot Orange","#f68c50"],["Olive Yellow","#a6a159"],["Deep Indigo","#051230"]],[["Pompeian Red","#ab2439"],["Orange Citrine","#986f2d"],["Salvia Blue","#97acc8"]],[["Vinaceous Cinnamon","#eea78c"],["Apricot Yellow","#ffdd00"],["Pale King's Blue","#a7d4e4"]],[["Ivory Buff","#ebd3a2"],["Sudan Brown","#a36752"],["Violet","#4f4086"]],[["Cream Yellow","#fdbf68"],["Blue","#006eb8"],["Eupatorium Purple","#bf5892"]],[["Jasper Red","#eb5324"],["Green","#489b6e"],["Black","#111314"]],[["Pale Burnt Lake","#802626"],["Ochraceous Salmon","#d8a37b"],["Diamine Green","#1a7444"]],[["Helvetia Blue","#005b8d"],["Grayish Lavender - A","#b5b1d8"],["Deep Violet / Plumbeous","#70727c"]],[["Jasper Red","#eb5324"],["Chromium Green","#719470"],["Dusky Green","#004f46"]],[["Pomegranite Purple","#b71f57"],["Ochraceous Salmon","#d8a37b"],["Aconite Violet","#a36aa5"]],[["Carmine Red","#a62c37"],["Neutral Gray","#b6bfc1"],["Black","#111314"]],[["Yellow Ocher","#e2b540"],["Yellow Orange","#f99d1b"],["Orange Rufous","#c16b27"]],[["Light Brown Drab","#b59392"],["Ochraceous Salmon","#d8a37b"],["Turquoise Green","#b5decc"]],[["Spinel Red","#f27291"],["Dark Medici Blue","#547076"],["Taupe Brown","#7a4456"]],[["Carmine","#cc1236"],["Dusky Green","#004f46"],["Dark Slate Purple","#704357"]],[["Vistoris Lake","#6d4145"],["Cream Yellow","#fdbf68"],["Violet","#4f4086"]],[["Hermosa Pink","#f9c1ce"],["Light Glaucous Blue","#a5c8d1"],["Cerulian Blue","#0093a5"]],[["Carmine Red","#a62c37"],["Pale Lemon Yellow","#ffefae"],["Neutral Gray","#b6bfc1"]],[["Golden Yellow","#f3a257"],["Deep Slate Olive","#253122"],["Neutral Gray","#b6bfc1"]],[["Grenadine Pink","#f48067"],["Turquoise Green","#b5decc"],["Cobalt Green","#96d1aa"]],[["Cameo Pink","#e0b3b6"],["Hay's Russet","#793327"],["Olympic Blue","#5a82b3"]],[["Carmine","#cc1236"],["Pinkish Cinnamon","#eeb480"],["Deep Indigo","#051230"]],[["Carmine Red","#a62c37"],["Buffy Citrine","#96874d"],["Violet Blue","#40456a"]],[["Cinnamon Buff","#fdc57e"],["Pale Raw Umber","#71502f"],["Pale King's Blue","#a7d4e4"]],[["Ivory Buff","#ebd3a2"],["Yellow Orange","#f99d1b"],["Grayish Lavender - B","#c0a9b3"]],[["Khaki","#bc892b"],["Deep Lyons Blue","#1c4286"],["Purple Drab","#84565b"]],[["Carmine Red","#a62c37"],["Madder Brown","#762c19"],["Salvia Blue","#97acc8"]],[["Ochraceous Salmon","#d8a37b"],["Cotinga Purple","#501345"],["Warm Gray","#a1a39a"]],[["Light Brown Drab","#b59392"],["Pyrite Yellow","#cab356"],["Glaucous Green","#b4cdc2"]],[["Fresh Color","#f6917e"],["Yellow","#fff200"],["Cerulian Blue","#0093a5"]],[["Red Orange","#dd4027"],["Pale Lemon Yellow","#ffefae"],["Isabella Color","#c5a56e"],["Dark Medici Blue","#547076"]],[["Eosine Pink","#f37f94"],["Burnt Sienna","#ae5224"],["Diamine Green","#1a7444"],["Black","#111314"]],[["Raw Sienna","#bb7125"],["Ivory Buff","#ebd3a2"],["Olive Green","#6b7140"],["Slate Color","#34454c"]],[["Light Brown Drab","#b59392"],["Vinaceous Tawny","#c56127"],["Andover Green","#6d7e77"],["Antwarp Blue","#007190"]],[["Carmine Red","#a62c37"],["Oil Green","#819238"],["Dark Tyrian Blue","#12354e"],["Slate Color","#34454c"]],[["Corinthian Pink","#f8b6ba"],["Brick Red","#a84222"],["Sulpher Yellow","#f5ecc2"],["Cinnamon Buff","#fdc57e"]],[["Raw Sienna","#bb7125"],["Apricot Yellow","#ffdd00"],["Benzol Green","#00978d"],["Deep Lyons Blue","#1c4286"]],[["Eosine Pink","#f37f94"],["Khaki","#bc892b"],["Grayish Lavender - A","#b5b1d8"],["Dark Slate Purple","#704357"]],[["Hay's Russet","#793327"],["Ecru","#c2ae93"],["Olive Ocher","#d6b43e"],["Dark Medici Blue","#547076"]],[["Pyrite Yellow","#cab356"],["Peach Red","#f15a30"],["Sea Green","#00b49b"],["Nile Blue","#bce4e5"]],[["Red","#a72144"],["Yellow","#fff200"],["Diamine Green","#1a7444"],["Slate Color","#34454c"]],[["Eugenia Red | B","#da525d"],["Raw Sienna","#bb7125"],["Sulphine Yellow","#c19f2c"],["Green Blue","#099197"]],[["Lemon Yellow","#f8ed43"],["Apricot Orange","#f68c50"],["Cotinga Purple","#501345"],["Slate Color","#34454c"]],[["Corinthian Pink","#f8b6ba"],["Sulpher Yellow","#f5ecc2"],["Olive","#837e31"],["Laelia Pink","#ca92a8"]],[["Raw Sienna","#bb7125"],["Pyrite Yellow","#cab356"],["Calamine BLue","#78cdd0"],["Black","#111314"]],[["Vinaceous Cinnamon","#eea78c"],["Orange","#f37420"],["Dull Viridian Green","#009465"],["Black","#111314"]],[["Spectrum Red","#e31f26"],["Orange Yellow","#fcb315"],["Blue","#006eb8"],["Aconite Violet","#a36aa5"]],[["Pale Burnt Lake","#802626"],["Pinkish Cinnamon","#eeb480"],["Olive","#837e31"],["Antwarp Blue","#007190"]],[["Lemon Yellow","#f8ed43"],["Green Blue","#099197"],["Helvetia Blue","#005b8d"],["Warm Gray","#a1a39a"]],[["Old Rose","#d46d7a"],["Vinaceous Cinnamon","#eea78c"],["Glaucous Green","#b4cdc2"],["Sea Green","#00b49b"]],[["Red","#a72144"],["Pale Lemon Yellow","#ffefae"],["Calamine BLue","#78cdd0"],["Warm Gray","#a1a39a"]],[["Eugenia Red | B","#da525d"],["Ivory Buff","#ebd3a2"],["Citrine","#b09f36"],["Cossack Green","#437742"]],[["Burnt Sienna","#ae5224"],["Pinkish Cinnamon","#eeb480"],["Turquoise Green","#b5decc"],["Slate Color","#34454c"]],[["Corinthian Pink","#f8b6ba"],["Red Orange","#dd4027"],["Dark Greenish Glaucous","#b7c2a9"],["Cerulian Blue","#0093a5"]],[["Old Rose","#d46d7a"],["Apricot Yellow","#ffdd00"],["Olive Yellow","#a6a159"],["Dull Violet Black","#1e0e3f"]],[["Spectrum Red","#e31f26"],["Ivory Buff","#ebd3a2"],["Rainette Green","#8fa071"],["Benzol Green","#00978d"]],[["Cream Yellow","#fdbf68"],["Yellow Orange","#f99d1b"],["Benzol Green","#00978d"],["Blue","#006eb8"]],[["Light Brown Drab","#b59392"],["Raw Sienna","#bb7125"],["Deep Slate Olive","#253122"],["Nile Blue","#bce4e5"]],[["Raw Sienna","#bb7125"],["Pale Burnt Lake","#802626"],["Aconite Violet","#a36aa5"],["Black","#111314"]],[["Eugenia Red | B","#da525d"],["Sulpher Yellow","#f5ecc2"],["Olive Green","#6b7140"],["Cossack Green","#437742"]],[["Pomegranite Purple","#b71f57"],["Cobalt Green","#96d1aa"],["Green Blue","#099197"],["Deep Slate Green","#112f2c"]],[["Pale Lemon Yellow","#ffefae"],["Orange","#f37420"],["Turquoise Green","#b5decc"],["Salvia Blue","#97acc8"]],[["Hermosa Pink","#f9c1ce"],["Pansy Purple","#7d133a"],["Sudan Brown","#a36752"],["Neutral Gray","#b6bfc1"]],[["Peach Red","#f15a30"],["Dark Citrine","#8b835b"],["Olympic Blue","#5a82b3"],["Light Mauve","#9a72aa"]],[["Etruscan Red","#c55347"],["Ecru","#c2ae93"],["Madder Brown","#762c19"],["Taupe Brown","#7a4456"]],[["Eosine Pink","#f37f94"],["Seashell Pink","#fdd4bd"],["Yellow Green","#afd472"],["Black","#111314"]],[["Spinel Red","#f27291"],["Rosolanc Purple","#b73f74"],["Olive","#837e31"],["Dull Violet Black","#1e0e3f"]],[["Cream Yellow","#fdbf68"],["Olive Ocher","#d6b43e"],["Cossack Green","#437742"],["Dusky Green","#004f46"]],[["Raw Sienna","#bb7125"],["Vinaceous Cinnamon","#eea78c"],["Ecru","#c2ae93"],["Dark Tyrian Blue","#12354e"]],[["Eugenia Red | B","#da525d"],["Lincoln Green","#555832"],["Laelia Pink","#ca92a8"],["Taupe Brown","#7a4456"]],[["Pale Lemon Yellow","#ffefae"],["Benzol Green","#00978d"],["Cobalt Green","#96d1aa"],["Antwarp Blue","#007190"]],[["Eugenia Red | B","#da525d"],["Maple","#c59f6b"],["Cobalt Green","#96d1aa"],["Lilac","#b984af"]],[["Ochre Red","#ab544d"],["Pale Burnt Lake","#802626"],["Chromium Green","#719470"],["Venice Green","#62c6bf"]],[["Eugenia Red | A","#e2625e"],["Apricot Yellow","#ffdd00"],["Sea Green","#00b49b"],["Dusky Green","#004f46"]],[["Light Brown Drab","#b59392"],["Burnt Sienna","#ae5224"],["Peach Red","#f15a30"],["Turquoise Green","#b5decc"]],[["Burnt Sienna","#ae5224"],["Orange Yellow","#fcb315"],["Peacock Blue","#00939b"],["Violet Blue","#40456a"]],[["Eosine Pink","#f37f94"],["Pyrite Yellow","#cab356"],["Pale King's Blue","#a7d4e4"],["Calamine BLue","#78cdd0"]],[["Yellow Orange","#f99d1b"],["Sepia","#644b1e"],["Taupe Brown","#7a4456"],["Black","#111314"]],[["Lemon Yellow","#f8ed43"],["Light Green Yellow","#c7d14f"],["Violet Blue","#40456a"],["Dull Violet Black","#1e0e3f"]],[["Vistoris Lake","#6d4145"],["Pale Lemon Yellow","#ffefae"],["Lincoln Green","#555832"],["Cobalt Green","#96d1aa"]],[["Light Green Yellow","#c7d14f"],["Sea Green","#00b49b"],["Cobalt Green","#96d1aa"],["Calamine BLue","#78cdd0"]],[["Pale Lemon Yellow","#ffefae"],["Pinkish Cinnamon","#eeb480"],["Isabella Color","#c5a56e"],["Ecru","#c2ae93"]],[["Raw Sienna","#bb7125"],["Turquoise Green","#b5decc"],["Artemesia Green","#709390"],["Green","#489b6e"]],[["Sulpher Yellow","#f5ecc2"],["Cream Yellow","#fdbf68"],["Cossack Green","#437742"],["Salvia Blue","#97acc8"]],[["Cream Yellow","#fdbf68"],["Yellow","#fff200"],["Blue","#006eb8"],["Dull Violet Black","#1e0e3f"]],[["Sulpher Yellow","#f5ecc2"],["Ochraceous Salmon","#d8a37b"],["Pale Raw Umber","#71502f"],["Slate Color","#34454c"]],[["Burnt Sienna","#ae5224"],["Yellow Orange","#f99d1b"],["Olive Green","#6b7140"],["Violet Blue","#40456a"]],[["Raw Sienna","#bb7125"],["Lemon Yellow","#f8ed43"],["Peach Red","#f15a30"],["Black","#111314"]],[["Indian Lake","#c53c69"],["Vinaceous Cinnamon","#eea78c"],["Oil Green","#819238"],["Antwarp Blue","#007190"]],[["Grenadine Pink","#f48067"],["Cream Yellow","#fdbf68"],["Turquoise Green","#b5decc"],["Calamine BLue","#78cdd0"]],[["Spectrum Red","#e31f26"],["Ivory Buff","#ebd3a2"],["Rainette Green","#8fa071"],["Aconite Violet","#a36aa5"]],[["Cream Yellow","#fdbf68"],["Ecru","#c2ae93"],["Nile Blue","#bce4e5"],["Antwarp Blue","#007190"]],[["Naples Yellow","#fbe6a0"],["Peach Red","#f15a30"],["Deep Slate Olive","#253122"],["Neutral Gray","#b6bfc1"]],[["Hay's Russet","#793327"],["Cream Yellow","#fdbf68"],["Dark Citrine","#8b835b"],["Benzol Green","#00978d"]],[["Pinkish Cinnamon","#eeb480"],["Apricot Yellow","#ffdd00"],["Citron Yellow","#b2b73e"],["Turquoise Green","#b5decc"]],[["Lemon Yellow","#f8ed43"],["Benzol Green","#00978d"],["Dull Viridian Green","#009465"],["Nile Blue","#bce4e5"]],[["Carmine","#cc1236"],["Grayish Lavender - A","#b5b1d8"],["Aconite Violet","#a36aa5"],["Cotinga Purple","#501345"]],[["Fawn","#d1b0a7"],["Scarlet","#cb2f43"],["English Red","#d96629"],["Cobalt Green","#96d1aa"]],[["Golden Yellow","#f3a257"],["Apricot Orange","#f68c50"],["Violet Blue","#40456a"],["Vandar Poel's Blue","#064f6e"]],[["Sulpher Yellow","#f5ecc2"],["Pinkish Cinnamon","#eeb480"],["Olive","#837e31"],["Deep Slate Olive","#253122"]],[["Pompeian Red","#ab2439"],["Cream Yellow","#fdbf68"],["Dark Greenish Glaucous","#b7c2a9"],["Light Green Yellow","#c7d14f"]],[["Burnt Sienna","#ae5224"],["Yellow Orange","#f99d1b"],["Artemesia Green","#709390"],["Helvetia Blue","#005b8d"]],[["Carmine","#cc1236"],["Yellow","#fff200"],["Diamine Green","#1a7444"],["Black","#111314"]],[["Eosine Pink","#f37f94"],["Hay's Russet","#793327"],["Deep Lyons Blue","#1c4286"],["Dusky Madder Violet","#4e1d4c"]],[["Grenadine Pink","#f48067"],["Sulpher Yellow","#f5ecc2"],["Golden Yellow","#f3a257"],["Eupatorium Purple","#bf5892"]],[["Vandyke Red","#82241f"],["Dull Viridian Green","#009465"],["Violet","#4f4086"],["Red Violet","#59256a"]],[["Light Pinkish Cinnamon","#fcc79b"],["Ecru","#c2ae93"],["Lemon Yellow","#f8ed43"],["Turquoise Green","#b5decc"]],[["Light Brownish Olive","#806e4b"],["Blackish Olive","#42533e"],["Dusky Green","#004f46"],["Deep Slate Green","#112f2c"]],[["Raw Sienna","#bb7125"],["Apricot Yellow","#ffdd00"],["Yellow Orange","#f99d1b"],["Cossack Green","#437742"]],[["Coral Red","#f58e84"],["Sulpher Yellow","#f5ecc2"],["Oil Green","#819238"],["Light Glaucous Blue","#a5c8d1"]],[["Light Brown Drab","#b59392"],["Sulpher Yellow","#f5ecc2"],["Deep Slate Olive","#253122"],["Salvia Blue","#97acc8"]],[["Spectrum Red","#e31f26"],["Brick Red","#a84222"],["Eupatorium Purple","#bf5892"],["Blue Violet","#6450a1"]],[["Cinnamon Buff","#fdc57e"],["Citron Yellow","#b2b73e"],["Madder Brown","#762c19"],["Black","#111314"]],[["Pompeian Red","#ab2439"],["Olympic Blue","#5a82b3"],["Aconite Violet","#a36aa5"],["Neutral Gray","#b6bfc1"]],[["Eugenia Red | B","#da525d"],["Naples Yellow","#fbe6a0"],["Yellow Ocher","#e2b540"],["Deep Slate Green","#112f2c"]],[["Sulpher Yellow","#f5ecc2"],["Peach Red","#f15a30"],["Yellow Green","#afd472"],["Night Green","#87c540"]],[["Eosine Pink","#f37f94"],["Raw Sienna","#bb7125"],["Ecru","#c2ae93"],["Grayish Lavender - B","#c0a9b3"]],[["Brick Red","#a84222"],["Apricot Orange","#f68c50"],["Vandyke Brown","#4b3317"],["Light Porcelain Green","#00908a"]],[["Cream Yellow","#fdbf68"],["Grayish Lavender - B","#c0a9b3"],["Cotinga Purple","#501345"],["Slate Color","#34454c"]],[["Olive Buff","#c1c494"],["Nile Blue","#bce4e5"],["Salvia Blue","#97acc8"],["Green Blue","#099197"]],[["Indian Lake","#c53c69"],["Dull Violet Black","#1e0e3f"],["Light Mauve","#9a72aa"],["Violet","#4f4086"]],[["Coral Red","#f58e84"],["Scarlet","#cb2f43"],["Deep Slate Olive","#253122"],["Dusky Green","#004f46"]],[["Burnt Sienna","#ae5224"],["Lemon Yellow","#f8ed43"],["Cobalt Green","#96d1aa"],["Blue","#006eb8"]],[["Seashell Pink","#fdd4bd"],["Olive","#837e31"],["Yellow Green","#afd472"],["Antwarp Blue","#007190"]],[["Vandyke Red","#82241f"],["Yellow Orange","#f99d1b"],["Violet","#4f4086"],["Slate Color","#34454c"]],[["Eosine Pink","#f37f94"],["Hay's Russet","#793327"],["Pale Lemon Yellow","#ffefae"],["Blackish Olive","#42533e"]],[["Vistoris Lake","#6d4145"],["Laelia Pink","#ca92a8"],["Violet Carmine","#713b4c"],["Black","#111314"]],[["Carmine Red","#a62c37"],["Orange Yellow","#fcb315"],["Dusky Green","#004f46"],["Grayish Lavender - B","#c0a9b3"]],[["Ochraceous Salmon","#d8a37b"],["English Red","#d96629"],["Light Glaucous Blue","#a5c8d1"],["Violet Blue","#40456a"]],[["Peach Red","#f15a30"],["Sea Green","#00b49b"],["Neutral Gray","#b6bfc1"],["Black","#111314"]],[["Grenadine Pink","#f48067"],["Cossack Green","#437742"],["Deep Slate Olive","#253122"],["Light Glaucous Blue","#a5c8d1"]],[["Corinthian Pink","#f8b6ba"],["Cream Yellow","#fdbf68"],["Orange Citrine","#986f2d"],["Deep Slate Olive","#253122"]],[["Burnt Sienna","#ae5224"],["Ivory Buff","#ebd3a2"],["Deep Grayish Olive","#635a3a"],["Vandar Poel's Blue","#064f6e"]],[["Cinnamon Buff","#fdc57e"],["Deep Lyons Blue","#1c4286"],["Aconite Violet","#a36aa5"],["Black","#111314"]],[["Hay's Russet","#793327"],["Nile Blue","#bce4e5"],["Venice Green","#62c6bf"],["Blue Violet","#6450a1"]],[["Rosolanc Purple","#b73f74"],["Turquoise Green","#b5decc"],["Light Green Yellow","#c7d14f"],["Andover Green","#6d7e77"]],[["Olive Yellow","#a6a159"],["Sea Green","#00b49b"],["Helvetia Blue","#005b8d"],["Lilac","#b984af"]],[["Olive Buff","#c1c494"],["Cossack Green","#437742"],["Deep Slate Olive","#253122"],["Cotinga Purple","#501345"]]];
+
+const COLORS = [["Hermosa Pink","#f9c1ce",0],["Corinthian Pink","#f8b6ba",0],["Cameo Pink","#e0b3b6",0],["Fawn","#d1b0a7",0],["Light Brown Drab","#b59392",0],["Coral Red","#f58e84",0],["Fresh Color","#f6917e",0],["Grenadine Pink","#f48067",0],["Eosine Pink","#f37f94",0],["Spinel Red","#f27291",0],["Old Rose","#d46d7a",0],["Eugenia Red | A","#e2625e",0],["Eugenia Red | B","#da525d",0],["Raw Sienna","#bb7125",0],["Vinaceous Tawny","#c56127",0],["Jasper Red","#eb5324",0],["Spectrum Red","#e31f26",0],["Red Orange","#dd4027",0],["Etruscan Red","#c55347",0],["Burnt Sienna","#ae5224",0],["Ochre Red","#ab544d",0],["Scarlet","#cb2f43",0],["Carmine","#cc1236",0],["Indian Lake","#c53c69",0],["Rosolanc Purple","#b73f74",0],["Pomegranite Purple","#b71f57",0],["Hydrangea Red","#a94151",0],["Brick Red","#a84222",0],["Carmine Red","#a62c37",0],["Pompeian Red","#ab2439",0],["Red","#a72144",0],["Brown","#7c4226",0],["Hay's Russet","#793327",0],["Vandyke Red","#82241f",0],["Pansy Purple","#7d133a",0],["Pale Burnt Lake","#802626",0],["Violet Red","#642d5e",0],["Vistoris Lake","#6d4145",0],["Sulpher Yellow","#f5ecc2",1],["Pale Lemon Yellow","#ffefae",1],["Naples Yellow","#fbe6a0",1],["Ivory Buff","#ebd3a2",1],["Seashell Pink","#fdd4bd",1],["Light Pinkish Cinnamon","#fcc79b",1],["Pinkish Cinnamon","#eeb480",1],["Cinnamon Buff","#fdc57e",1],["Cream Yellow","#fdbf68",1],["Golden Yellow","#f3a257",1],["Vinaceous Cinnamon","#eea78c",1],["Ochraceous Salmon","#d8a37b",1],["Isabella Color","#c5a56e",1],["Maple","#c59f6b",1],["Olive Buff","#c1c494",1],["Ecru","#c2ae93",1],["Yellow","#fff200",1],["Lemon Yellow","#f8ed43",1],["Apricot Yellow","#ffdd00",1],["Pyrite Yellow","#cab356",1],["Olive Ocher","#d6b43e",1],["Yellow Ocher","#e2b540",1],["Orange Yellow","#fcb315",1],["Yellow Orange","#f99d1b",1],["Apricot Orange","#f68c50",1],["Orange","#f37420",1],["Peach Red","#f15a30",1],["English Red","#d96629",1],["Cinnamon Rufous","#c27544",1],["Orange Rufous","#c16b27",1],["Sulphine Yellow","#c19f2c",1],["Khaki","#bc892b",1],["Citron Yellow","#b2b73e",1],["Citrine","#b09f36",1],["Buffy Citrine","#96874d",1],["Dark Citrine","#8b835b",1],["Light Grayish Olive","#848061",1],["Krongbergs Green","#84875e",1],["Olive","#837e31",1],["Orange Citrine","#986f2d",1],["Sudan Brown","#a36752",1],["Olive Green","#6b7140",1],["Light Brownish Olive","#806e4b",1],["Deep Grayish Olive","#635a3a",1],["Pale Raw Umber","#71502f",1],["Sepia","#644b1e",1],["Madder Brown","#762c19",1],["Mars Brown Tobacco","#653514",1],["Vandyke Brown","#4b3317",1],["Turquoise Green","#b5decc",2],["Glaucous Green","#b4cdc2",2],["Dark Greenish Glaucous","#b7c2a9",2],["Yellow Green","#afd472",2],["Light Green Yellow","#c7d14f",2],["Night Green","#87c540",2],["Olive Yellow","#a6a159",2],["Artemesia Green","#709390",2],["Andover Green","#6d7e77",2],["Rainette Green","#8fa071",2],["Chromium Green","#719470",2],["Pistachio Green","#648f7b",2],["Sea Green","#00b49b",2],["Benzol Green","#00978d",2],["Light Porcelain Green","#00908a",2],["Green","#489b6e",2],["Dull Viridian Green","#009465",2],["Oil Green","#819238",2],["Diamine Green","#1a7444",2],["Cossack Green","#437742",2],["Lincoln Green","#555832",2],["Blackish Olive","#42533e",2],["Deep Slate Olive","#253122",2],["Nile Blue","#bce4e5",3],["Pale King's Blue","#a7d4e4",3],["Light Glaucous Blue","#a5c8d1",3],["Salvia Blue","#97acc8",3],["Cobalt Green","#96d1aa",3],["Calamine BLue","#78cdd0",3],["Venice Green","#62c6bf",3],["Cerulian Blue","#0093a5",3],["Peacock Blue","#00939b",3],["Green Blue","#099197",3],["Olympic Blue","#5a82b3",3],["Blue","#006eb8",3],["Antwarp Blue","#007190",3],["Helvetia Blue","#005b8d",3],["Dark Medici Blue","#547076",3],["Dusky Green","#004f46",3],["Deep Lyons Blue","#1c4286",3],["Violet Blue","#40456a",3],["Vandar Poel's Blue","#064f6e",3],["Dark Tyrian Blue","#12354e",3],["Dull Violet Black","#1e0e3f",3],["Deep Indigo","#051230",3],["Deep Slate Green","#112f2c",3],["Grayish Lavender - A","#b5b1d8",4],["Grayish Lavender - B","#c0a9b3",4],["Laelia Pink","#ca92a8",4],["Lilac","#b984af",4],["Eupatorium Purple","#bf5892",4],["Light Mauve","#9a72aa",4],["Aconite Violet","#a36aa5",4],["Dull Blue Violet","#80719e",4],["Dark Soft Violet","#66629c",4],["Blue Violet","#6450a1",4],["Purple Drab","#84565b",4],["Deep Violet / Plumbeous","#70727c",4],["Veronia Purple","#8c4c62",4],["Dark Slate Purple","#704357",4],["Taupe Brown","#7a4456",4],["Violet Carmine","#713b4c",4],["Violet","#4f4086",4],["Red Violet","#59256a",4],["Cotinga Purple","#501345",4],["Dusky Madder Violet","#4e1d4c",4],["White","#ffffff",5],["Neutral Gray","#b6bfc1",5],["Mineral Gray","#a2b0ad",5],["Warm Gray","#a1a39a",5],["Slate Color","#34454c",5],["Black","#111314",5]];
+
+const SWATCH_NAMES = [
+  "Reds, Pinks & Warm Earth",
+  "Yellows, Oranges & Olives",
+  "Greens",
+  "Blues",
+  "Violets & Purples",
+  "Neutrals"
+];
+
+function buildCard(combo, idx) {
+  const num = idx + 1;
+  const card = document.createElement("div");
+  card.className = "combo-card";
+  card.dataset.size = combo.length;
+  card.dataset.idx = idx;
+
+  const swatches = document.createElement("div");
+  swatches.className = "combo-swatches";
+  combo.forEach(([, hex]) => {
+    const s = document.createElement("div");
+    s.className = "swatch";
+    s.style.background = hex;
+    swatches.appendChild(s);
+  });
+
+  const label = document.createElement("div");
+  label.className = "combo-label";
+  label.innerHTML = `<span class="num">${num}</span><span class="count">${combo.length} colors</span>`;
+
+  card.appendChild(swatches);
+  card.appendChild(label);
+  card.addEventListener("click", () => openModal(idx));
+  return card;
+}
+
+function renderGrid(gridId, start, end) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = "";
+  for (let i = start; i < end; i++) {
+    grid.appendChild(buildCard(COMBOS[i], i));
+  }
+}
+
+function renderColors() {
+  const section = document.getElementById("colorsSection");
+  section.innerHTML = "";
+  for (let s = 0; s < 6; s++) {
+    const group = document.createElement("div");
+    group.className = "swatch-group";
+
+    const title = document.createElement("div");
+    title.className = "swatch-group-title";
+    const count = COLORS.filter(c => c[2] === s).length;
+    title.textContent = `${SWATCH_NAMES[s]} (${count})`;
+    group.appendChild(title);
+
+    const list = document.createElement("div");
+    list.className = "color-list";
+
+    COLORS.filter(c => c[2] === s).forEach(([name, hex]) => {
+      const item = document.createElement("div");
+      item.className = "color-item";
+      item.innerHTML = `
+        <div class="dot" style="background:${hex}"></div>
+        <div>
+          <div class="name">${name}</div>
+          <div class="hex">${hex}</div>
+        </div>`;
+      item.addEventListener("click", () => copyHex(hex));
+      list.appendChild(item);
+    });
+
+    group.appendChild(list);
+    section.appendChild(group);
+  }
+}
+
+function openModal(idx) {
+  const combo = COMBOS[idx];
+  const overlay = document.getElementById("modalOverlay");
+  const swatches = document.getElementById("modalSwatches");
+  const num = document.getElementById("modalNum");
+  const colors = document.getElementById("modalColors");
+
+  swatches.innerHTML = "";
+  combo.forEach(([, hex]) => {
+    const s = document.createElement("div");
+    s.className = "swatch";
+    s.style.background = hex;
+    swatches.appendChild(s);
+  });
+
+  num.textContent = `Combination No. ${idx + 1}`;
+  colors.innerHTML = "";
+  combo.forEach(([name, hex]) => {
+    const c = document.createElement("div");
+    c.className = "modal-color";
+    c.innerHTML = `
+      <div class="dot" style="background:${hex}"></div>
+      <div class="info">
+        <div class="name">${name}</div>
+        <div class="hex" data-hex="${hex}">${hex}</div>
+      </div>`;
+    c.querySelector(".hex").addEventListener("click", (e) => {
+      e.stopPropagation();
+      copyHex(hex);
+    });
+    colors.appendChild(c);
+  });
+
+  overlay.classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").classList.remove("open");
+}
+
+let toastTimer;
+function copyHex(hex) {
+  navigator.clipboard.writeText(hex).catch(() => {});
+  const toast = document.getElementById("toast");
+  toast.textContent = `Copied ${hex}`;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1200);
+}
+
+document.getElementById("modalOverlay").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
+
+document.getElementById("nav").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(btn.dataset.page).classList.add("active");
+});
+
+function setupFilter(filterId, gridId) {
+  document.getElementById(filterId).addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    document.querySelectorAll(`#${filterId} button`).forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const size = btn.dataset.size;
+    document.querySelectorAll(`#${gridId} .combo-card`).forEach(card => {
+      card.style.display = (size === "all" || card.dataset.size === size) ? "" : "none";
+    });
+  });
+}
+
+renderGrid("grid1", 0, 176);
+renderGrid("grid2", 176, 348);
+renderColors();
+setupFilter("filter1", "grid1");
+setupFilter("filter2", "grid2");
+</script>
+</body>
+</html>
